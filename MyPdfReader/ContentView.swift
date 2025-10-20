@@ -6,16 +6,36 @@
 //
 
 import SwiftUI
+import PDFKit
+
+struct PDFKitView: UIViewRepresentable {
+    
+    let url: URL
+    func updateUIView(_ uiView: PDFView, context: Context) {
+        
+    }
+    
+    func makeUIView(context: Context) -> PDFView {
+       
+        let pdfView = PDFView()
+        
+        pdfView.autoScales = true
+        pdfView.displayDirection = .vertical
+        pdfView.document = PDFDocument(url: url)
+        return pdfView
+    }
+}
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        if let url = Bundle.main.url(forResource: "sample", withExtension: "pdf"){
+            PDFKitView(url: url)
+                .edgesIgnoringSafeArea(.all)
+        } else {
+            Text("PDF file not found")
+                .foregroundStyle(Color.red)
         }
-        .padding()
+     
     }
 }
 
